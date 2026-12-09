@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="page-header">
+    <span class="section-badge">Student Access</span>
+    <h1>Student Login</h1>
+    <p>Enter your registered email and password to continue.</p>
+</div>
+
+<div class="card card-sm">
+    <form action="/login" method="POST">
+        <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" name="email" placeholder="your@email.com"
+                   maxlength="100" required autofocus>
+        </div>
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password" name="password" placeholder="Your password"
+                   minlength="6" required>
+        </div>
+
+        <div class="captcha-box" id="captcha-container" style="display:none;">
+            <div class="captcha-question" id="captcha-question"></div>
+            <div class="form-group" style="margin-bottom:0;">
+                <label>Verify: Answer the sum above</label>
+                <input type="number" name="captcha" id="captcha-input"
+                       placeholder="Enter the answer" min="0" required>
+            </div>
+        </div>
+
+        <br>
+        <button type="submit" class="btn btn-primary btn-block">Login →</button>
+    </form>
+
+    <p style="text-align:center;margin-top:20px;font-size:14px;color:var(--text-muted);">
+        New here?
+        <a href="/register" style="color:var(--navy);font-weight:600;">Register now</a>
+    </p>
+    <hr style="border:none;border-top:1px solid var(--border);margin:16px 0;">
+    <p style="text-align:center;font-size:13px;color:var(--text-muted);">
+        Admin?
+        <a href="/admin_login" style="color:var(--navy);font-weight:600;">Admin Login →</a>
+    </p>
+</div>
+
+{% endblock %}

@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="page-header">
+    <span class="section-badge">Step 2</span>
+    <h1>Admit Card</h1>
+    <p>Present this card at the examination centre.</p>
+</div>
+
+<div class="admit-card" id="printArea">
+    <div class="admit-header">
+        <div class="admit-logo">SRM</div>
+        <div>
+            <h2>SRM Institute of Science and Technology</h2>
+            <p>Entrance Examination Admit Card — 2026</p>
+        </div>
+    </div>
+
+    <div class="admit-body">
+        <div class="admit-row">
+            <span class="key">Candidate Name</span>
+            <span class="val">{{ student.name }}</span>
+        </div>
+        <div class="admit-row">
+            <span class="key">Roll Number</span>
+            <span class="val">SRM{{ '%04d' % student.student_id }}2026</span>
+        </div>
+        <div class="admit-row">
+            <span class="key">Email Address</span>
+            <span class="val">{{ student.email }}</span>
+        </div>
+        <div class="admit-row">
+            <span class="key">Phone Number</span>
+            <span class="val">{{ student.phone }}</span>
+        </div>
+        <div class="admit-row">
+            <span class="key">Exam Date</span>
+            <span class="val">{{ student.exam_date }}</span>
+        </div>
+        <div class="admit-row">
+            <span class="key">Examination Centre</span>
+            <span class="val">SRM Main Campus, Kattankulathur</span>
+        </div>
+    </div>
+
+    <div class="admit-highlight">
+        <div>
+            <div style="font-size:12px;opacity:0.7;text-transform:uppercase;letter-spacing:0.8px;">Exam Time Slot</div>
+            <div class="slot">{{ student.exam_time }}</div>
+        </div>
+        <div style="text-align:right;">
+            <div style="font-size:12px;opacity:0.7;margin-bottom:4px;">Instructions</div>
+            <div style="font-size:12px;line-height:1.6;">
+                Bring a valid photo ID · Report 30 min early<br>
+                No electronic devices allowed
+            </div>
+        </div>
+    </div>
+</div>
+
+<div style="display:flex;gap:12px;justify-content:center;margin-top:24px;flex-wrap:wrap;"
+     class="no-print">
+    <a href="/exam" class="btn btn-primary">Proceed to Exam →</a>
+    <button onclick="printPage()" class="btn btn-outline">🖨 Print Admit Card</button>
+    <a href="/dashboard" class="btn btn-outline">← Dashboard</a>
+</div>
+
+{% endblock %}

@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="page-header">
+    <span class="section-badge">Academic</span>
+    <h1>Admission Guidelines</h1>
+    <p>Read all guidelines carefully before proceeding with your application.</p>
+</div>
+
+<div class="guideline-section">
+    <h3>📋 Registration Rules</h3>
+    <ul>
+        <li>All candidates must have passed 10+2 or equivalent with Physics, Chemistry, and Mathematics as compulsory subjects.</li>
+        <li>Minimum 60% aggregate marks in PCM subjects required for all branches (50% for reserved categories).</li>
+        <li>Age limit: Candidate must be born on or after 1st October 2004 for 2026 admissions.</li>
+        <li>Each candidate can register only once. Multiple registrations will lead to disqualification.</li>
+        <li>All details entered during registration must match official documents exactly.</li>
+    </ul>
+</div>
+
+<div class="guideline-section">
+    <h3>📝 Examination Guidelines</h3>
+    <ul>
+        <li>The entrance exam consists of 15 questions (MCQ + Math). Total duration: 30 minutes.</li>
+        <li>Each correct answer carries 1 mark. There is no negative marking for wrong answers.</li>
+        <li>Candidates must report 30 minutes before their scheduled slot with admit card and photo ID.</li>
+        <li>Mobile phones, calculators, and electronic devices are strictly prohibited during examination.</li>
+        <li>Exam once submitted cannot be re-attempted. Results are final and binding.</li>
+        <li>The system automatically submits when the timer reaches zero.</li>
+    </ul>
+</div>
+
+<div class="guideline-section">
+    <h3>🎓 Branch Allocation Policy</h3>
+    <ul>
+        <li>Branch allocation is based on entrance exam score combined with 12th percentage.</li>
+        <li>CSE-AI requires a minimum score of 13/15 with 80%+ in 12th standard.</li>
+        <li>Candidates may request a branch change within 7 days of result declaration, subject to eligibility.</li>
+        <li>Rankings are updated in real-time and stored using a normalized database with foreign key relationships.</li>
+        <li>Students with equal scores are ranked by submission time (earlier submission = better rank).</li>
+    </ul>
+</div>
+
+<div class="guideline-section">
+    <h3>🏠 Hostel & Transport</h3>
+    <ul>
+        <li>Hostel allocation is on a first-come-first-served basis. Fees must be paid within 30 days of seat confirmation.</li>
+        <li>Transport routes are operated by SRM Transport Corporation. Annual passes issued at start of each semester.</li>
+        <li>Day scholars must carry their ID card at all times for campus entry.</li>
+        <li>Hostel and transport selections can be changed before the fee payment deadline.</li>
+    </ul>
+</div>
+
+<div class="guideline-section">
+    <h3>🪪 ID Card & Documents</h3>
+    <ul>
+        <li>Print your ID card after completing all enrollment steps.</li>
+        <li>The ID card is valid for the academic year 2026–27 only.</li>
+        <li>Lost ID cards must be reported to the student affairs office immediately.</li>
+        <li>Original documents (10th, 12th marksheets, transfer certificate, character certificate) must be submitted at the time of physical reporting.</li>
+    </ul>
+</div>
+
+<div style="text-align:center;margin-top:24px;">
+    <a href="/dashboard" class="btn btn-primary">← Back to Dashboard</a>
+    <a href="/helpdesk"  class="btn btn-outline" style="margin-left:12px;">Have a Question? Helpdesk →</a>
+</div>
+
+{% endblock %}

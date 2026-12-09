@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="welcome-banner">
+    <div>
+        <h2>Welcome, {{ student.name }}!</h2>
+        <p>SRM Enrollment Portal — complete all steps below.</p>
+        {% if rank_info and rank_info.branch %}
+            <span class="status-badge">✓ Branch: {{ rank_info.branch }}</span>
+        {% else %}
+            <span class="status-badge">⏳ Branch not yet assigned</span>
+        {% endif %}
+    </div>
+    <div style="text-align:right;color:rgba(255,255,255,0.75);font-size:13px;line-height:1.8;">
+        <div>{{ student.email }}</div>
+        <div>Roll No: SRM{{ '%04d' % student.student_id }}2026</div>
+    </div>
+</div>
+
+<!-- Personal Stats (shown only after exam) -->
+{% if rank_info %}
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:28px;">
+    <div class="card" style="text-align:center;padding:22px 16px;">
+        <div style="font-size:36px;font-weight:800;color:var(--navy);">
+            {{ rank_info.exam_score }}<span style="font-size:16px;color:var(--text-muted);">/20</span>
+        </div>
+        <div style="font-size:12px;color:var(--text-muted);font-weight:600;text-transform:uppercase;letter-spacing:0.8px;margin-top:4px;">Your Marks</div>
+    </div>
+    <div class="card" style="text-align:center;padding:22px 16px;
+        {% if rank_info.rank_pos == 1 %}background:linear-gradient(135deg,#002147,#003366);{% endif %}">
+        <div style="font-size:36px;font-weight:800;
+            {% if rank_info.rank_pos == 1 %}color:#FFB800;{% else %}color:var(--navy);{% endif %}">
+            {% if rank_info.rank_pos == 1 %}🥇
+            {% elif rank_info.rank_pos == 2 %}🥈
+            {% elif rank_info.rank_pos == 3 %}🥉
+            {% endif %}
+            {{ rank_info.rank_pos }}
+        </div>
+        <div style="font-size:12px;
+            {% if rank_info.rank_pos == 1 %}color:rgba(255,255,255,0.7);{% else %}color:var(--text-muted);{% endif %}
+            font-weight:600;text-transform:uppercase;letter-spacing:0.8px;margin-top:4px;">
+            Your Rank
+        </div>
+    </div>
+    <div class="card" style="text-align:center;padding:22px 16px;">
+        <div style="font-size:15px;font-weight:800;color:var(--navy);line-height:1.3;">
+            {{ rank_info.branch }}
+        </div>
+        <div style="font-size:12px;color:var(--text-muted);font-weight:600;text-transform:uppercase;letter-spacing:0.8px;margin-top:4px;">
+            Course Allocated
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<!-- Summary Info -->
+<div class="card" style="margin-bottom:28px;">
+    <div style="font-size:12px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:16px;">
+        Enrollment Summary
+    </div>
+    <div class="info-grid">
+        <div class="info-item"><label>Phone</label><span>{{ student.phone or '—' }}</span></div>
+        <div class="info-item"><label>10th %</label><span>{{ student.tenth or '—' }}</span></div>
+        <div class="info-item"><label>12th %</label><span>{{ student.twelfth or '—' }}</span></div>
+        <div class="info-item"><label>JEE Rank</label><span>{{ student.jee_rank or 'N/A' }}</span></div>
+        <div class="info-item">
+            <label>Exam Slot</label>
+            <span>{% if student.exam_date %}{{ student.exam_date }} · {{ student.exam_time }}{% else %}Not booked{% endif %}</span>
+        </div>
+        <div class="info-item"><label>Hostel</label><span>{{ student.hostel or 'Not selected' }}</span></div>
+        <div class="info-item"><label>Transport</label><span>{{ student.transport or 'Not selected' }}</span></div>
+        <div class="info-item">
+            <label>Exam Score</label>
+            <span>{% if rank_info %}{{ rank_info.exam_score }}/20{% else %}Not attempted{% endif %}</span>
+        </div>
+    </div>
+</div>
+
+<!-- Admission Steps -->
+<div style="font-size:12px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:16px;">
+    Admission Steps
+</div>
+<div class="dashboard-grid">
+    <a href="/exam_slot" class="dash-card">
+        <div class="dash-card-icon">🗓️</div>
+        <h3>1. Book Exam Slot</h3>
+        <p>{% if student.exam_date %}<span style="color:green;font-weight:600;">✓ {{ student.exam_date }}</span>{% else %}Pick your date and time.{% endif %}</p>
+    </a>
+    <a href="/admit_card" class="dash-card">
+        <div class="dash-card-icon">📋</div>
+        <h3>2. Admit Card</h3>
+        <p>{% if student.exam_date %}<span style="color:green;font-weight:600;">✓ Ready to download</span>{% else %}Book slot first.{% endif %}</p>
+    </a>
+    <a href="/exam" class="dash-card">
+        <div class="dash-card-icon">📝</div>
+        <h3>3. Take Exam</h3>
+        <p>{% if rank_info %}<span style="color:green;font-weight:600;">✓ Score: {{ rank_info.exam_score }}/15</span>{% else %}15 questions · 30 min.{% endif %}</p>
+    </a>
+    <a href="/courses" class="dash-card">
+        <div class="dash-card-icon">🎓</div>
+        <h3>4. Courses & Branch</h3>
+        <p>{% if rank_info and rank_info.branch %}<span style="color:green;font-weight:600;">✓ {{ rank_info.branch }}</span>{% else %}Allocated after exam.{% endif %}</p>
+    </a>
+    <a href="/hostel" class="dash-card">
+        <div class="dash-card-icon">🏠</div>
+        <h3>5. Hostel</h3>
+        <p>{% if student.hostel %}<span style="color:green;font-weight:600;">✓ {{ student.hostel }}</span>{% else %}Select accommodation.{% endif %}</p>
+    </a>
+    <a href="/transport" class="dash-card">
+        <div class="dash-card-icon">🚌</div>
+        <h3>6. Transport</h3>
+        <p>{% if student.transport %}<span style="color:green;font-weight:600;">✓ {{ student.transport }}</span>{% else %}Select bus route.{% endif %}</p>
+    </a>
+    <a href="/idcard" class="dash-card">
+        <div class="dash-card-icon">🪪</div>
+        <h3>7. ID Card</h3>
+        <p>Print your student identity card.</p>
+    </a>
+    <a href="/guidelines" class="dash-card">
+        <div class="dash-card-icon">📌</div>
+        <h3>Guidelines</h3>
+        <p>Academic rules and instructions.</p>
+    </a>
+    <a href="/helpdesk" class="dash-card">
+        <div class="dash-card-icon">💬</div>
+        <h3>Helpdesk</h3>
+        <p>Submit a query to admissions team.</p>
+    </a>
+</div>
+
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="page-header">
+    <span class="section-badge">Exam Result</span>
+    <h1>Entrance Examination Result</h1>
+</div>
+
+<div class="card result-card">
+    <div class="score-ring">
+        <div class="score-num">{{ score }}</div>
+        <div class="score-label">out of {{ total }}</div>
+    </div>
+
+    <h2 style="font-size:22px;color:var(--navy);margin-bottom:6px;">
+        {% if score >= 13 %}Outstanding! 🎉
+        {% elif score >= 11 %}Excellent Performance! 🌟
+        {% elif score >= 7 %}Good Performance! 👍
+        {% else %}Exam Completed ✓
+        {% endif %}
+    </h2>
+    <p style="color:var(--text-muted);font-size:14px;margin-bottom:20px;">
+        Score: <strong>{{ score }}/{{ total }}</strong> &nbsp;|&nbsp; 12th %: <strong>{{ twelfth }}%</strong>
+    </p>
+
+    <div class="branch-allot">
+        <div class="label">✓ Branch Allocated — Based on Score + 12th %</div>
+        <div class="value">{{ branch }}</div>
+    </div>
+
+    <div style="background:#f0f4ff;border-radius:8px;padding:14px;font-size:13px;color:var(--text-muted);margin-bottom:24px;line-height:1.7;">
+        Your rank has been calculated and stored. Visit your <strong>Dashboard</strong> to see your rank among all students.
+        Ranks update automatically as more students complete the examination.
+    </div>
+
+    <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;">
+        <a href="/dashboard" class="btn btn-primary">View My Rank → Dashboard</a>
+        <a href="/hostel"    class="btn btn-outline">Select Hostel →</a>
+    </div>
+</div>
+
+{% endblock %}

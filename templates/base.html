@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SRM Enrollment System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<div class="navbar">
+    <div class="nav-brand">
+        <a href="/" class="nav-logo-link">
+            <img src="{{ url_for('static', filename='images/srm_logo.png') }}"
+                 class="nav-logo-img" alt="SRM Logo"
+                 onerror="this.style.display='none';this.parentNode.innerHTML='<span style=\'font-family:Arial;font-weight:800;font-size:20px;color:#002147;padding:4px 10px;\'>SRM</span>'">
+        </a>
+        <div class="nav-title-block">
+            <div class="nav-title-main">SRM Institute of Science and Technology</div>
+            <div class="nav-title-sub">Enrollment Portal · 2026</div>
+        </div>
+    </div>
+    <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        {% if session.email %}
+        <li><a href="/dashboard">Dashboard</a></li>
+        <li><a href="/guidelines">Guidelines</a></li>
+        <li><a href="/helpdesk">Helpdesk</a></li>
+        <li><a href="/logout" class="logout-btn">Logout</a></li>
+        {% else %}
+        <li><a href="/login">Login</a></li>
+        <li><a href="/register">Register</a></li>
+        <li><a href="/admin_login" style="color:var(--gold);">Admin</a></li>
+        {% endif %}
+    </ul>
+</div>
+
+<!-- ===== FLASH MESSAGES ===== -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div class="flash-container">
+      {% for category, message in messages %}
+        <div class="flash {{ category }}">
+          <span class="flash-icon">{% if category == 'error' %}✕{% else %}✓{% endif %}</span>
+          {{ message }}
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+
+<!-- ===== PAGE CONTENT ===== -->
+<div class="page-wrap">
+    {% block content %}{% endblock %}
+</div>
+
+<!-- ===== FOOTER ===== -->
+<div class="footer">
+    <div class="footer-inner">
+        <img src="{{ url_for('static', filename='images/srm_logo.png') }}"
+             class="footer-logo" alt="SRM Logo"
+             onerror="this.style.display='none'">
+        <div>
+            <div class="footer-name">SRM Institute of Science and Technology</div>
+            <div class="footer-copy">© 2026 All Rights Reserved · Kattankulathur, Tamil Nadu</div>
+        </div>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

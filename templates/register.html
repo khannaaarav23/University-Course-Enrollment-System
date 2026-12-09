@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="page-header">
+    <span class="section-badge">New Student</span>
+    <h1>Create Your Account</h1>
+    <p>Fill in all details carefully — they will appear on your ID card and admit card.</p>
+</div>
+
+<div class="card card-md">
+    <form action="/register_student" method="POST" onsubmit="return validateRegister()">
+
+        <div class="form-section-title">Personal Details</div>
+        <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" name="name" placeholder="As per school certificate"
+                   minlength="3" maxlength="100" required>
+        </div>
+        <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" name="email" placeholder="your@email.com"
+                   maxlength="100" required>
+        </div>
+        <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" name="phone" placeholder="10-digit mobile number"
+                   pattern="[0-9]{10}" maxlength="10" title="Enter exactly 10 digits" required>
+        </div>
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password" name="password" placeholder="Minimum 6 characters"
+                   minlength="6" required>
+        </div>
+
+        <div class="form-section-title">Parent Details</div>
+        <div class="form-group">
+            <label>Father's Name</label>
+            <input type="text" name="father_name" placeholder="Father's full name"
+                   minlength="3" maxlength="100" required>
+        </div>
+        <div class="form-group">
+            <label>Mother's Name</label>
+            <input type="text" name="mother_name" placeholder="Mother's full name"
+                   minlength="3" maxlength="100" required>
+        </div>
+        <div class="form-group">
+            <label>Parent Phone Number</label>
+            <input type="tel" name="parent_phone" placeholder="10-digit mobile number"
+                   pattern="[0-9]{10}" maxlength="10" title="Enter exactly 10 digits" required>
+        </div>
+
+        <div class="form-section-title">Academic Details</div>
+        <div class="form-group">
+            <label>10th Percentage (%)</label>
+            <input type="number" id="tenth" name="tenth"
+                   placeholder="e.g. 85.5" min="0" max="100" step="0.1" required>
+        </div>
+        <div class="form-group">
+            <label>12th Percentage (%)</label>
+            <input type="number" id="twelfth" name="twelfth"
+                   placeholder="e.g. 88.0" min="0" max="100" step="0.1" required>
+        </div>
+        <div class="form-group">
+            <label>JEE Rank <span style="color:var(--text-muted);font-weight:400;">(Optional)</span></label>
+            <input type="number" name="jee" placeholder="Leave blank if not applicable"
+                   min="1" max="999999">
+        </div>
+
+        <div class="form-section-title">Security Verification</div>
+        <div class="captcha-box" id="captcha-container" style="display:none;">
+            <div class="captcha-question" id="captcha-question"></div>
+            <div class="form-group" style="margin-bottom:0;">
+                <label>Your Answer</label>
+                <input type="number" name="captcha" id="captcha-input"
+                       placeholder="Enter the answer" min="0" required>
+            </div>
+        </div>
+
+        <br>
+        <button type="submit" class="btn btn-primary btn-block">Create Account →</button>
+    </form>
+
+    <p style="text-align:center;margin-top:20px;font-size:14px;color:var(--text-muted);">
+        Already registered?
+        <a href="/login" style="color:var(--navy);font-weight:600;">Login here</a>
+    </p>
+</div>
+
+{% endblock %}

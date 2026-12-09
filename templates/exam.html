@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="exam-header">
+    <h2>SRM Online Entrance Examination</h2>
+    <div class="timer-box">
+        <div class="timer-label">Time Left</div>
+        <div class="timer-value" id="timer">30:00</div>
+    </div>
+</div>
+
+<div class="exam-body">
+    <form id="examForm" action="/submit_exam" method="POST">
+        {% for q in questions %}
+        <div class="question-block">
+            <span class="q-number">Q{{ loop.index }} of {{ questions|length }}</span>
+            <div class="q-text">{{ q[1] }}</div>
+
+            {% if q[7] == 'mcq' %}
+            <ul class="options-list">
+                <li class="option-item">
+                    <label><input type="radio" name="{{ q[0] }}" value="{{ q[2] }}"><span>{{ q[2] }}</span></label>
+                </li>
+                <li class="option-item">
+                    <label><input type="radio" name="{{ q[0] }}" value="{{ q[3] }}"><span>{{ q[3] }}</span></label>
+                </li>
+                <li class="option-item">
+                    <label><input type="radio" name="{{ q[0] }}" value="{{ q[4] }}"><span>{{ q[4] }}</span></label>
+                </li>
+                <li class="option-item">
+                    <label><input type="radio" name="{{ q[0] }}" value="{{ q[5] }}"><span>{{ q[5] }}</span></label>
+                </li>
+            </ul>
+            {% else %}
+            <input type="text" class="math-input" name="{{ q[0] }}" placeholder="Type your answer here (number only)">
+            {% endif %}
+        </div>
+        {% endfor %}
+
+        <div style="text-align:center;padding-top:16px;">
+            <button type="submit" class="btn btn-primary"
+                    onclick="return confirm('Submit exam? You cannot change answers after submission.')">
+                Submit Exam
+            </button>
+        </div>
+    </form>
+</div>
+
+{% endblock %}

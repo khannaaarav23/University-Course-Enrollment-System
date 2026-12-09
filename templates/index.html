@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="hero-bg">
+    <div class="hero-logo-wrap">
+        <img src="{{ url_for('static', filename='images/srm_logo.png') }}"
+             alt="SRM Logo" class="hero-logo-img"
+             onerror="this.style.display='none'">
+    </div>
+    <h1>University <span>Admission</span> Portal</h1>
+    <p>Welcome to the official online enrollment system. Register, appear for the entrance exam, and secure your seat in your desired engineering programme.</p>
+    <div class="hero-btns">
+        <a href="/register" class="btn btn-gold">Apply Now</a>
+        <a href="/login"    class="btn btn-outline"
+           style="border-color:rgba(255,255,255,0.6);color:#fff;">Student Login</a>
+    </div>
+</div>
+
+<div style="text-align:center;margin-bottom:24px;">
+    <span class="section-badge">Admission Process — Step by Step</span>
+</div>
+
+<div class="steps-grid">
+    <div class="step-card">
+        <div class="step-num">1</div>
+        <h3>Register</h3>
+        <p>Create your account with personal and academic details.</p>
+    </div>
+    <div class="step-card">
+        <div class="step-num">2</div>
+        <h3>Book Exam Slot</h3>
+        <p>Select a convenient date and time for your entrance exam.</p>
+    </div>
+    <div class="step-card">
+        <div class="step-num">3</div>
+        <h3>Get Admit Card</h3>
+        <p>Download your hall ticket and exam instructions.</p>
+    </div>
+    <div class="step-card">
+        <div class="step-num">4</div>
+        <h3>Take Exam</h3>
+        <p>Appear for the online entrance examination.</p>
+    </div>
+    <div class="step-card">
+        <div class="step-num">5</div>
+        <h3>Get Branch</h3>
+        <p>Branch allocated automatically based on your score.</p>
+    </div>
+    <div class="step-card">
+        <div class="step-num">6</div>
+        <h3>Hostel & Transport</h3>
+        <p>Select accommodation and commute facilities.</p>
+    </div>
+    <div class="step-card">
+        <div class="step-num">7</div>
+        <h3>ID Card</h3>
+        <p>Download and print your official student ID card.</p>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="page-header">
+    <span class="section-badge">Step 6</span>
+    <h1>Transport Selection</h1>
+    <p>SRM operates a fleet of buses across Chennai. Select your nearest bus route.</p>
+</div>
+
+<form id="transportForm" action="/transport" method="POST">
+    <input type="hidden" id="transport_type" name="transport_type" value="">
+
+    <div class="facility-grid">
+
+        <div class="facility-card {% if current_transport == 'Route 1 - Chennai Central' %}selected{% endif %}"
+             onclick="transportSelected('Route 1 - Chennai Central')">
+            <div style="font-size:28px;margin-bottom:8px;">🚌</div>
+            <div class="type">Route 1 — Chennai Central</div>
+            <div class="price">₹18,000/yr</div>
+            <div class="features">Via Anna Salai · Guindy<br>Tambaram · Campus</div>
+        </div>
+
+        <div class="facility-card {% if current_transport == 'Route 2 - Velachery' %}selected{% endif %}"
+             onclick="transportSelected('Route 2 - Velachery')">
+            <div style="font-size:28px;margin-bottom:8px;">🚌</div>
+            <div class="type">Route 2 — Velachery</div>
+            <div class="price">₹15,000/yr</div>
+            <div class="features">Via OMR · Perungudi<br>Sholinganallur · Campus</div>
+        </div>
+
+        <div class="facility-card {% if current_transport == 'Route 3 - Porur' %}selected{% endif %}"
+             onclick="transportSelected('Route 3 - Porur')">
+            <div style="font-size:28px;margin-bottom:8px;">🚌</div>
+            <div class="type">Route 3 — Porur</div>
+            <div class="price">₹16,000/yr</div>
+            <div class="features">Via Mount Road · Chromepet<br>Vandalur · Campus</div>
+        </div>
+
+        <div class="facility-card {% if current_transport == 'Route 4 - Tambaram' %}selected{% endif %}"
+             onclick="transportSelected('Route 4 - Tambaram')">
+            <div style="font-size:28px;margin-bottom:8px;">🚌</div>
+            <div class="type">Route 4 — Tambaram</div>
+            <div class="price">₹12,000/yr</div>
+            <div class="features">Via GST Road · Direct<br>Express service to Campus</div>
+        </div>
+
+        <div class="facility-card {% if current_transport == 'Own Vehicle / No Transport' %}selected{% endif %}"
+             onclick="transportSelected('Own Vehicle / No Transport')">
+            <div style="font-size:28px;margin-bottom:8px;">🏍️</div>
+            <div class="type">Own Vehicle</div>
+            <div class="price">₹0</div>
+            <div class="features">Personal commute<br>Campus parking available</div>
+        </div>
+
+    </div>
+
+    {% if current_transport %}
+    <div style="background:#d1f5e0;border-radius:8px;padding:12px 16px;margin-bottom:16px;font-size:13px;color:#0a5c36;font-weight:600;">
+        ✓ Currently saved: {{ current_transport }}
+    </div>
+    {% endif %}
+
+    <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-primary"
+                onclick="document.getElementById('transportForm').submit()">
+            Save & Continue to ID Card →
+        </button>
+        <a href="/hostel"    class="btn btn-outline">← Hostel</a>
+        <a href="/dashboard" class="btn btn-outline">← Dashboard</a>
+    </div>
+</form>
+
+{% endblock %}

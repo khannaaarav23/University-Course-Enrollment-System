@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="page-header">
+    <span class="section-badge">Step 7</span>
+    <h1>Student ID Card</h1>
+    <p>Your official SRM student identity card for 2026–27.</p>
+</div>
+
+<div class="id-card-wrap" id="printArea">
+    <div class="id-card">
+        <div class="id-card-header">
+            <div class="logo">SRM</div>
+            <h3>SRM Institute of Science and Technology<br>Student Identity Card · 2026–27</h3>
+        </div>
+
+        <div class="id-card-body">
+            <div class="id-avatar">
+                {{ student.name[0]|upper }}
+            </div>
+            <div class="id-name">{{ student.name }}</div>
+            <div class="id-roll">SRM{{ '%04d' % student.student_id }}2026</div>
+
+            <div class="id-field">
+                <span class="k">Branch</span>
+                <span class="v">{{ rrow.branch if rrow else 'Not Assigned' }}</span>
+            </div>
+            <div class="id-field">
+                <span class="k">Email</span>
+                <span class="v" style="font-size:12px;">{{ student.email }}</span>
+            </div>
+            <div class="id-field">
+                <span class="k">Phone</span>
+                <span class="v">{{ student.phone }}</span>
+            </div>
+            <div class="id-field">
+                <span class="k">Hostel</span>
+                <span class="v" style="font-size:12px;">{{ student.hostel or 'Not Selected' }}</span>
+            </div>
+            <div class="id-field">
+                <span class="k">Transport</span>
+                <span class="v" style="font-size:12px;">{{ student.transport or 'Not Selected' }}</span>
+            </div>
+            {% if rrow %}
+            <div class="id-field">
+                <span class="k">Exam Score</span>
+                <span class="v">{{ rrow.exam_score }}/15</span>
+            </div>
+            <div class="id-field">
+                <span class="k">Rank</span>
+                <span class="v">
+                    {% if rrow.rank_pos == 1 %}🥇 {% elif rrow.rank_pos == 2 %}🥈 {% elif rrow.rank_pos == 3 %}🥉 {% endif %}
+                    {{ rrow.rank_pos }}
+                </span>
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="id-card-footer">
+            Valid for Academic Year 2026–27 · Kattankulathur Campus
+        </div>
+    </div>
+</div>
+
+<div style="text-align:center;margin-top:24px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;"
+     class="no-print">
+    <button onclick="printPage()" class="btn btn-primary">🖨 Print ID Card</button>
+    <a href="/dashboard" class="btn btn-outline">← Dashboard</a>
+</div>
+
+{% endblock %}

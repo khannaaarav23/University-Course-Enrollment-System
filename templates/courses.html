@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="page-header">
+    <span class="section-badge">Step 4</span>
+    <h1>Course & Branch Allocation</h1>
+    <p>Your branch is allocated based on your entrance score and 12th percentage.</p>
+</div>
+
+<div class="branch-banner">
+    <div>
+        <div class="label">Currently Allocated Branch</div>
+        <div class="value">{{ current_branch }}</div>
+    </div>
+    {% if exam_done %}
+    <span style="background:rgba(25,135,84,0.15);color:#0a5c36;border:1px solid rgba(25,135,84,0.4);padding:4px 14px;border-radius:20px;font-size:12px;font-weight:700;">
+        ✓ Exam Completed
+    </span>
+    {% else %}
+    <span style="background:rgba(220,53,69,0.12);color:#8b0000;border:1px solid rgba(220,53,69,0.3);padding:4px 14px;border-radius:20px;font-size:12px;font-weight:700;">
+        ⏳ Exam Pending
+    </span>
+    {% endif %}
+</div>
+
+<div style="font-size:12px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:16px;">
+    Available Branches — Click to Request Change
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-bottom:28px;">
+
+    <div class="card" style="padding:20px;cursor:pointer;transition:all 0.2s;border:2px solid var(--border);"
+         onmouseover="this.style.borderColor='var(--navy)'" onmouseout="this.style.borderColor='var(--border)'"
+         onclick="requestCourse('CSE - Artificial Intelligence')">
+        <div style="font-size:24px;margin-bottom:10px;">🤖</div>
+        <h3 style="font-size:15px;font-weight:700;color:var(--navy);margin-bottom:6px;">CSE - Artificial Intelligence</h3>
+        <p style="font-size:13px;color:var(--text-muted);margin-bottom:10px;">Machine learning, deep learning, NLP, computer vision</p>
+        <div style="font-size:11px;font-weight:700;color:var(--gold-dark);background:#fffbea;padding:4px 10px;border-radius:6px;display:inline-block;">
+            Min Score: 13/20 · 12th: 80%+
+        </div>
+    </div>
+
+    <div class="card" style="padding:20px;cursor:pointer;transition:all 0.2s;border:2px solid var(--border);"
+         onmouseover="this.style.borderColor='var(--navy)'" onmouseout="this.style.borderColor='var(--border)'"
+         onclick="requestCourse('CSE Core')">
+        <div style="font-size:24px;margin-bottom:10px;">💻</div>
+        <h3 style="font-size:15px;font-weight:700;color:var(--navy);margin-bottom:6px;">CSE Core</h3>
+        <p style="font-size:13px;color:var(--text-muted);margin-bottom:10px;">Algorithms, systems, software engineering, networking</p>
+        <div style="font-size:11px;font-weight:700;color:var(--gold-dark);background:#fffbea;padding:4px 10px;border-radius:6px;display:inline-block;">
+            Min Score: 11/20 · 12th: 75%+
+        </div>
+    </div>
+
+    <div class="card" style="padding:20px;cursor:pointer;transition:all 0.2s;border:2px solid var(--border);"
+         onmouseover="this.style.borderColor='var(--navy)'" onmouseout="this.style.borderColor='var(--border)'"
+         onclick="requestCourse('CSE Data Science')">
+        <div style="font-size:24px;margin-bottom:10px;">📊</div>
+        <h3 style="font-size:15px;font-weight:700;color:var(--navy);margin-bottom:6px;">CSE Data Science</h3>
+        <p style="font-size:13px;color:var(--text-muted);margin-bottom:10px;">Statistics, big data, analytics, visualization, ML</p>
+        <div style="font-size:11px;font-weight:700;color:var(--gold-dark);background:#fffbea;padding:4px 10px;border-radius:6px;display:inline-block;">
+            Min Score: 9/20 · 12th: 70%+
+        </div>
+    </div>
+
+    <div class="card" style="padding:20px;cursor:pointer;transition:all 0.2s;border:2px solid var(--border);"
+         onmouseover="this.style.borderColor='var(--navy)'" onmouseout="this.style.borderColor='var(--border)'"
+         onclick="requestCourse('Electronics & Communication')">
+        <div style="font-size:24px;margin-bottom:10px;">📡</div>
+        <h3 style="font-size:15px;font-weight:700;color:var(--navy);margin-bottom:6px;">Electronics & Communication</h3>
+        <p style="font-size:13px;color:var(--text-muted);margin-bottom:10px;">Circuits, signal processing, VLSI, communication systems</p>
+        <div style="font-size:11px;font-weight:700;color:var(--gold-dark);background:#fffbea;padding:4px 10px;border-radius:6px;display:inline-block;">
+            Min Score: 7/20 · 12th: 65%+
+        </div>
+    </div>
+
+    <div class="card" style="padding:20px;cursor:pointer;transition:all 0.2s;border:2px solid var(--border);"
+         onmouseover="this.style.borderColor='var(--navy)'" onmouseout="this.style.borderColor='var(--border)'"
+         onclick="requestCourse('Mechanical Engineering')">
+        <div style="font-size:24px;margin-bottom:10px;">⚙️</div>
+        <h3 style="font-size:15px;font-weight:700;color:var(--navy);margin-bottom:6px;">Mechanical Engineering</h3>
+        <p style="font-size:13px;color:var(--text-muted);margin-bottom:10px;">Thermodynamics, manufacturing, CAD, robotics</p>
+        <div style="font-size:11px;font-weight:700;color:var(--gold-dark);background:#fffbea;padding:4px 10px;border-radius:6px;display:inline-block;">
+            Min Score: 5/20 · 12th: 60%+
+        </div>
+    </div>
+
+    <div class="card" style="padding:20px;cursor:pointer;transition:all 0.2s;border:2px solid var(--border);"
+         onmouseover="this.style.borderColor='var(--navy)'" onmouseout="this.style.borderColor='var(--border)'"
+         onclick="requestCourse('Civil Engineering')">
+        <div style="font-size:24px;margin-bottom:10px;">🏗️</div>
+        <h3 style="font-size:15px;font-weight:700;color:var(--navy);margin-bottom:6px;">Civil Engineering</h3>
+        <p style="font-size:13px;color:var(--text-muted);margin-bottom:10px;">Structural design, construction, infrastructure</p>
+        <div style="font-size:11px;font-weight:700;color:var(--gold-dark);background:#fffbea;padding:4px 10px;border-radius:6px;display:inline-block;">
+            Open for all candidates
+        </div>
+    </div>
+
+</div>
+
+<div style="display:flex;gap:12px;flex-wrap:wrap;">
+    <a href="/hostel"    class="btn btn-primary">Next: Hostel →</a>
+    <a href="/dashboard" class="btn btn-outline">← Dashboard</a>
+</div>
+
+{% endblock %}

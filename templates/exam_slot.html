@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="page-header">
+    <span class="section-badge">Step 1</span>
+    <h1>Book Your Exam Slot</h1>
+    <p>Select a date and time for your SRM entrance examination.</p>
+</div>
+
+<div class="card card-sm">
+    <form action="/save_exam_slot" method="POST">
+        <div class="form-group">
+            <label>Select Exam Date</label>
+            <input type="date" name="date" min="{{ today }}" required>
+        </div>
+
+        <div class="form-group">
+            <label>Select Exam Time Slot</label>
+            <select name="time" required>
+                <option value="">— Choose a slot —</option>
+                <option value="9:00 AM">9:00 AM</option>
+                <option value="11:00 AM">11:00 AM</option>
+                <option value="2:00 PM">2:00 PM</option>
+                <option value="4:00 PM">4:00 PM</option>
+            </select>
+        </div>
+        <div style="background:#e8f0fe;border-radius:8px;padding:14px;font-size:13px;color:var(--navy);margin-bottom:20px;line-height:1.7;">
+            ℹ️ Each slot allows a maximum of 50 students. Book early to secure your preferred time.<br>
+            📌 Report 30 minutes before your scheduled slot with your admit card and a photo ID.
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">Book Slot & Get Admit Card →</button>
+    </form>
+
+    <br>
+    <a href="/dashboard" class="btn btn-outline btn-block">← Back to Dashboard</a>
+</div>
+
+{% endblock %}
